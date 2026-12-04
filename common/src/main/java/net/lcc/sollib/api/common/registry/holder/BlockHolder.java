@@ -90,7 +90,8 @@ public class BlockHolder extends Holder<Block> {
      */
     @SafeVarargs
     public final BlockHolder withTags(TagKey<Block>... tags) {
-        this.tags.addAll(List.of(tags));
+        for (TagKey<Block> tag : tags)
+            if (!this.tags.contains(tag)) this.tags.add(tag);
         return this;
     }
 

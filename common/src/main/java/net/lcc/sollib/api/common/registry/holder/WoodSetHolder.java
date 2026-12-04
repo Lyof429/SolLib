@@ -99,12 +99,12 @@ public class WoodSetHolder extends Holder<WoodSetHolder.WoodSet> {
                         .withItem(i -> i.withTags(ItemTags.WOODEN_PRESSURE_PLATES)))
                 .withSign(sign, wallSign);
 
-        door = mod.register(BlockHolder.class, name + "_door", () -> DoorBlockAccessor.create(set.planksProperties, BlockSetType.OAK))
+        door = mod.register(BlockHolder.class, name + "_door", () -> DoorBlockAccessor.create(set.planksProperties, set.setType))
                 .withTags(BlockTags.WOODEN_DOORS, BlockTags.MINEABLE_WITH_AXE)
                 .withItem(it -> it.withTags(ItemTags.WOODEN_DOORS))
                 .withModel(BlockModel.DOOR).cutout()
                 .dropsSelf();
-        trapdoor = mod.register(BlockHolder.class, name + "_trapdoor", () -> TrapDoorBlockAccessor.create(set.planksProperties, BlockSetType.OAK))
+        trapdoor = mod.register(BlockHolder.class, name + "_trapdoor", () -> TrapDoorBlockAccessor.create(set.planksProperties, set.setType))
                 .withTags(BlockTags.WOODEN_TRAPDOORS, BlockTags.MINEABLE_WITH_AXE)
                 .withItem(it -> it.withTags(ItemTags.WOODEN_TRAPDOORS))
                 .withModel(BlockModel.TRAPDOOR).cutout()

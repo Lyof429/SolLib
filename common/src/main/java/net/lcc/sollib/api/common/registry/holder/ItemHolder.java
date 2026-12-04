@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.models.model.ModelTemplate;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,7 +59,8 @@ public class ItemHolder extends Holder<Item> {
      */
     @SafeVarargs
     public final ItemHolder withTags(TagKey<Item>... tags) {
-        this.tags.addAll(List.of(tags));
+        for (TagKey<Item> tag : tags)
+            if (!this.tags.contains(tag)) this.tags.add(tag);
         return this;
     }
 
