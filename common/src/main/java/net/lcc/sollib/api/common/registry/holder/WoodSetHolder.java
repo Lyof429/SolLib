@@ -186,6 +186,7 @@ public class WoodSetHolder extends Holder<WoodSetHolder.WoodSet> {
 
     /**
      * TODO: creative tab appender
+     * docs incoming
      */
     public void addToBuildingTab(BiConsumer<ItemStack, ItemStack> adder) {
         AtomicReference<ItemStack> last = new AtomicReference<>(Items.WARPED_BUTTON.getDefaultInstance());
