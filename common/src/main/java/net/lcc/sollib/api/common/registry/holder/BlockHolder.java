@@ -49,7 +49,7 @@ public class BlockHolder extends Holder<Block> {
         this.tags = new ArrayList<>();
         this.drop = null;
         this.dropCount = null;
-        this.model = null;
+        this.model = BlockModel.NONE;
         this.cutout = false;
         this.flammability = null;
         this.stripResult = null;
@@ -146,7 +146,7 @@ public class BlockHolder extends Holder<Block> {
     }
 
     public boolean hasModel() {
-        return this.model != null;
+        return this.model != BlockModel.NONE;
     }
 
     public BlockModel getModel() {

@@ -29,10 +29,10 @@ public class SolLib {
         MOD.createConfig(MOD_ID, 1.0, builder -> {});
 
         MOD.register(DensityFunctionHolder.class, "progression", () -> ProgressionDensityFunction.CODEC);
-/*
+
         MOD.register(WoodSetHolder.class, "eden", WoodSetHolder.of(BlockSetType.CHERRY, WoodType.CHERRY,
                 BlockBehaviour.Properties.copy(Blocks.OAK_LOG), BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS),
                 BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY),
-                ItemTags.ACACIA_LOGS));*/
+                ItemTags.ACACIA_LOGS));
     }
 }

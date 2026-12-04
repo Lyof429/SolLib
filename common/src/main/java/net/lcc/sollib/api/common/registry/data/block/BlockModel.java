@@ -1,6 +1,8 @@
 package net.lcc.sollib.api.common.registry.data.block;
 
 public enum BlockModel {
+    NONE,
+
     CUBE,
     CROSS,
     CROSS_POTTED,
