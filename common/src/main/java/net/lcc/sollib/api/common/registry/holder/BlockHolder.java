@@ -23,6 +23,7 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.NumberProvider;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,7 +32,7 @@ import java.util.function.Supplier;
 
 public class BlockHolder extends Holder<Block> {
     private ItemHolder item;
-    private List<TagKey<Block>> tags;
+    private final List<TagKey<Block>> tags;
     private Supplier<ItemLike> drop;
     private NumberProvider dropCount;
     private BlockModel model;
@@ -45,7 +46,7 @@ public class BlockHolder extends Holder<Block> {
         super(mod, name, entrySupplier);
 
         this.item = null;
-        this.tags = List.of();
+        this.tags = new ArrayList<>();
         this.drop = null;
         this.dropCount = null;
         this.model = null;
@@ -89,7 +90,7 @@ public class BlockHolder extends Holder<Block> {
      */
     @SafeVarargs
     public final BlockHolder withTags(TagKey<Block>... tags) {
-        this.tags = List.of(tags);
+        this.tags.addAll(List.of(tags));
         return this;
     }
 
@@ -351,5 +352,12 @@ public class BlockHolder extends Holder<Block> {
 
     public Map<BlockModel, BlockHolder> getBlockSet() {
         return this.blockset;
+    }
+
+    public BlockHolder propagate(Consumer<BlockHolder> visitor) {
+        visitor.accept(this);
+        for (BlockHolder child : this.getBlockSet().values())
+            visitor.accept(child);
+        return this;
     }
 }

@@ -8,6 +8,7 @@ import net.lcc.sollib.api.common.registry.holder.WoodSetHolder;
 import net.lcc.sollib.api.common.worldgen.density.ProgressionDensityFunction;
 import net.lcc.sollib.api.event.SEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -28,10 +29,10 @@ public class SolLib {
         MOD.createConfig(MOD_ID, 1.0, builder -> {});
 
         MOD.register(DensityFunctionHolder.class, "progression", () -> ProgressionDensityFunction.CODEC);
-
-        MOD.register(WoodSetHolder.class, "test", WoodSetHolder.of(BlockSetType.CHERRY, WoodType.CHERRY,
-                BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS),
+/*
+        MOD.register(WoodSetHolder.class, "eden", WoodSetHolder.of(BlockSetType.CHERRY, WoodType.CHERRY,
+                BlockBehaviour.Properties.copy(Blocks.OAK_LOG), BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS),
                 BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).noCollission().strength(0.5F).pushReaction(PushReaction.DESTROY),
-                BlockTags.ACACIA_LOGS));
+                ItemTags.ACACIA_LOGS));*/
     }
 }

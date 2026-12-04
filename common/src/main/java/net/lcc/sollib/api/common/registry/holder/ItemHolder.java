@@ -8,6 +8,7 @@ import net.minecraft.data.models.model.ModelTemplate;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -17,14 +18,14 @@ import java.util.function.Supplier;
  */
 public class ItemHolder extends Holder<Item> {
     private int fuelDuration;
-    private List<TagKey<Item>> tags;
+    private final List<TagKey<Item>> tags;
     private ModelTemplate model;
     private boolean delegateModel;
 
     public ItemHolder(SolModContainer mod, String name, Supplier<Item> entrySupplier) {
         super(mod, name, entrySupplier);
 
-        this.tags = List.of();
+        this.tags = new ArrayList<>();
         this.model = null;
         this.fuelDuration = 0;
     }
@@ -57,7 +58,7 @@ public class ItemHolder extends Holder<Item> {
      */
     @SafeVarargs
     public final ItemHolder withTags(TagKey<Item>... tags) {
-        this.tags = List.of(tags);
+        this.tags.addAll(List.of(tags));
         return this;
     }
 
