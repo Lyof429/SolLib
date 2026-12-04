@@ -185,8 +185,9 @@ public class WoodSetHolder extends Holder<WoodSetHolder.WoodSet> {
 
 
     /**
-     * TODO: creative tab appender
-     * docs incoming
+     * Adds every 'building' block from the set to a creative tab <br/>
+     * On Fabric, give it FabricItemGroupEntries::addAfter <br/>
+     * I don't know what the equivalent method is called on Forge, but I know it exists
      */
     public void addToBuildingTab(BiConsumer<ItemStack, ItemStack> adder) {
         AtomicReference<ItemStack> last = new AtomicReference<>(Items.WARPED_BUTTON.getDefaultInstance());
@@ -211,6 +212,11 @@ public class WoodSetHolder extends Holder<WoodSetHolder.WoodSet> {
         add.accept(this.getButton()::get);
     }
 
+    /**
+     * Adds every 'functional' block from the set to a creative tab <br/>
+     * On Fabric, give it FabricItemGroupEntries::addAfter <br/>
+     * I don't know what the equivalent method is called on Forge, but I know it exists
+     */
     public void addToFunctionalTab(BiConsumer<ItemStack, ItemStack> adder) {
         AtomicReference<ItemStack> last = new AtomicReference<>(Items.WARPED_HANGING_SIGN.getDefaultInstance());
         Consumer<Supplier<ItemLike>> add = getter -> {
