@@ -31,6 +31,7 @@ public class SolRegistrar<T, H extends SHolder<T>> {
             instances.putIfAbsent(name, holder);
             return holder;
         } catch (Exception e) {
+            e.printStackTrace();
             throw new RuntimeException("Failed to register \"" + name + "\"\n", e);
         }
     }

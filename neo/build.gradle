@@ -41,4 +41,4 @@ dependencies {
     compileOnly "maven.modrinth:sodium:${sodium_version_neoforge}"
 }
 
-sourceSets.main.resources { srcDir 'src/generated/resources' }
+sourceSets.main.resources { srcDir project(':common').file('src/main/generated') }

@@ -49,7 +49,7 @@ public class BlockHolder extends SHolder<Block> {
         this.tags = new ArrayList<>();
         this.drop = null;
         this.dropCount = null;
-        this.model = null;
+        this.model = BlockModel.NONE;
         this.cutout = false;
         this.flammability = null;
         this.stripResult = null;
@@ -353,5 +353,12 @@ public class BlockHolder extends SHolder<Block> {
 
     public Map<BlockModel, BlockHolder> getBlockSet() {
         return this.blockset;
+    }
+
+    public BlockHolder propagate(Consumer<BlockHolder> visitor) {
+        visitor.accept(this);
+        for (BlockHolder child : this.getBlockSet().values())
+            visitor.accept(child);
+        return this;
     }
 }

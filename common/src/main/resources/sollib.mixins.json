@@ -6,10 +6,12 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "access.ButtonBlockAccessor",
+    "access.DoorBlockAccessor",
     "access.MobEffectAccessor",
     "access.PressurePlateBlockAccessor",
     "access.SimpleReloadInstanceAccessor",
     "access.StairBlockAccessor",
+    "access.TrapDoorBlockAccessor",
     "common.data.FallbackResourceManagerMixin",
     "common.data.MultiPackResourceManagerMixin",
     "common.data.SimpleReloadInstanceMixin",

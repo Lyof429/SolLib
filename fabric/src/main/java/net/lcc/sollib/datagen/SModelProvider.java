@@ -48,7 +48,9 @@ public class SModelProvider extends FabricModelProvider {
             }
 
             else if (!holder.getBlockSet().isEmpty()) {
-                BlockModelGenerators.BlockFamilyProvider familyProvider = generator.family(holder.get());
+                boolean flag = holder.getBlockSet().containsKey(BlockModel.PANE) || holder.getBlockSet().containsKey(BlockModel.WOOD);
+
+                BlockModelGenerators.BlockFamilyProvider familyProvider = flag ? null : generator.family(holder.get());
                 for (Map.Entry<BlockModel, BlockHolder> entry : holder.getBlockSet().entrySet()) {
                     switch (entry.getKey()) {
                         case STAIRS -> familyProvider.stairs(entry.getValue().get());
@@ -58,6 +60,8 @@ public class SModelProvider extends FabricModelProvider {
                         case BUTTON -> familyProvider.button(entry.getValue().get());
                         case FENCE -> familyProvider.fence(entry.getValue().get());
                         case FENCE_GATE -> familyProvider.fenceGate(entry.getValue().get());
+                        case PANE -> generator.createGlassBlocks(holder.get(), entry.getValue().get());
+                        case WOOD -> generator.woodProvider(holder.get()).log(holder.get()).wood(entry.getValue().get());
                     }
                 }
                 if (holder.getBlockSet().containsKey(BlockModel.SIGN) && holder.getBlockSet().containsKey(BlockModel.WALL_SIGN))

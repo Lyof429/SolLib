@@ -1,0 +1,15 @@
+package net.lcc.sollib.mixin.access;
+
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Invoker;
+
+@Mixin(TrapDoorBlock.class)
+public interface TrapDoorBlockAccessor {
+    @Invoker("<init>")
+    static TrapDoorBlock create(BlockSetType blockSetType, BlockBehaviour.Properties properties) {
+        throw new UnsupportedOperationException();
+    }
+}
