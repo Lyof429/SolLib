@@ -13,6 +13,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -119,6 +121,10 @@ public class EntityHolder extends Holder<EntityType<?>> {
 
     public boolean shouldSpawn() {
         return this.spawnRules != null;
+    }
+
+    public SpawnEggItem makeSpawnEgg(int color, int dotColor, Item.Properties properties) {
+        return new SpawnEggItem((EntityType<? extends Mob>) this.get(), color, dotColor, properties);
     }
 
     // Client
